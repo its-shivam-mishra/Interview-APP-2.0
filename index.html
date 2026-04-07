@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Interview App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Self Interview <span>Pro</span></h1>
+            <p>Upload your questions, record your answers, and review your performance.</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Left Column: Setup & Questions -->
+            <section class="side-panel glass-panel">
+                <div class="setup-section">
+                    <h2>1. Setup Questions</h2>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="questionsFile" accept=".txt" class="file-input">
+                        <label for="questionsFile" class="file-label">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-upload-cloud"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path><polyline points="16 16 12 12 8 16"></polyline></svg>
+                            <span>Upload Questions (.txt)</span>
+                        </label>
+                        <p class="helper-text">Format: Start lines with numbers or alphabets (e.g., "1. " or "A. ")</p>
+                    </div>
+                </div>
+
+                <div class="question-display-section">
+                    <h2>2. Current Question</h2>
+                    <div class="question-card" id="questionCard">
+                        <p id="questionText">No questions loaded. Please upload a structured .txt file.</p>
+                    </div>
+                    
+                    <div class="question-controls">
+                        <button id="prevBtn" class="btn btn-secondary" disabled>Previous</button>
+                        <span id="questionCounter">0 / 0</span>
+                        <button id="nextBtn" class="btn btn-secondary" disabled>Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Video & Recording -->
+            <section class="main-panel glass-panel">
+                <div class="video-section">
+                    <h2>3. Record Answer</h2>
+                    <div class="video-container">
+                        <video id="webcamVideo" autoplay muted playsinline></video>
+                        <div class="recording-indicator" id="recIndicator">
+                            <span class="red-dot"></span> REC
+                        </div>
+                    </div>
+                    
+                    <div class="recording-controls">
+                        <button id="startRecBtn" class="btn btn-primary">Start Recording</button>
+                        <button id="stopRecBtn" class="btn btn-danger" disabled>Stop Recording</button>
+                        <button id="downloadBtn" class="btn btn-success" disabled>Download Video</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
